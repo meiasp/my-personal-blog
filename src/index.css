@@ -1,1 +1,48 @@
+@import url("https://fonts.googleapis.com/css2?family=Boldonse&family=Outfit:wght@300;400;500;600&display=swap");
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ปิดโหมดมืด: ไม่ให้เว็บเปลี่ยนสีตามโหมดมืดของเครื่อง */
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* ฟอนต์ */
+  --font-sans: "Outfit", sans-serif;
+  --font-display: "Boldonse", sans-serif;
+
+  /* สี */
+  --color-background: #fdfbf8;
+  --color-foreground: #1f1a17;
+  --color-card: #ffffff;
+  --color-card-foreground: #1f1a17;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #1f1a17;
+  --color-primary: #e876a8;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f4efe8;
+  --color-secondary-foreground: #1f1a17;
+  --color-muted: #f4efe8;
+  --color-muted-foreground: #6f6760;
+  --color-accent: #fdebe6;
+  --color-accent-foreground: #1f1a17;
+  --color-destructive: #d93f3f;
+  --color-border: #ebe5dd;
+  --color-input: #e2dbd2;
+  --color-ring: #e876a8;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ซ่อนเมาส์ปกติ ใช้ดอกไม้จาก FlowerCursor แทน (เฉพาะเครื่องที่มีเมาส์) */
+@media (pointer: fine) {
+    *, *::before, *::after { cursor: none !important; }
+    input, textarea { cursor: text !important; }
+  }
