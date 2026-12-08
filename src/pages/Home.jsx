@@ -1,72 +1,53 @@
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import ArticleCard from "@/components/ArticleCard";
-import CategoryCard from "@/components/CategoryCard";
-import { articles, categories } from "@/data/articles";
+import { Search } from "lucide-react";
+import ArticleSection from "@/components/ArticleSection"
 
 const heroImage =
   "https://cdnb.artstation.com/p/assets/images/images/104/512/159/large/smolmeiji-background.jpg?1796201597";
 
-export default function Home() {
-  const featured = articles.filter((a) => a.featured).slice(0, 6);
+const popularTags = ["แชร์เทคนิค","เบื้องหลังผลงาน","สภาพจิตใจ","เส้นทางอาชีพ","รีวิวและความคิดเห็น","ไลฟ์สไตล์"];
 
+function Home() {
+  
   return (
     <>
-      {/* 01 · Hero */}
-      <section
-        className="relative flex min-h-screen items-end bg-cover bg-center"
-        style={{ backgroundImage: `url("${heroImage}")` }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
-        <div className="relative mx-auto w-full max-w-6xl px-6 pb-20">
-          <h1 className="mb-6 font-display text-4xl leading-tight sm:text-7xl md:text-8xl">
-            re:render
-          </h1>
-          <p className="mb-8 max-w-md text-lg text-foreground/80">
-            A space for artists to learn, share, and grow together.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Button size="lg" asChild>
-              <Link to="/articles">Explore articles <ArrowRight /></Link>
-            </Button>
-            <Button size="lg" variant="outline" className="bg-transparent" asChild>
-              <Link to="/about">About us</Link>
-            </Button>
+    <section
+      className="relative flex min-h-screen items-center bg-cover bg-center"
+      style={{ backgroundImage: `url("${heroImage}")` }}>
+      <div className="absolute inset-0 bg-linear-to-t from-background via-background/40 to-transparent" />
+      <div className="relative mx-auto w-full max-w-6xl px-6 pb-20">
+        <h1 className="font-display font-bold text-6xl leading-tight sm:text-7xl md:text-8xl">
+          RE:RENDER
+        </h1>
+        <p className="max-w-2xl text-lg font-sans font-medium text-foreground/80">
+          พื้นที่สำหรับสายผลิตไทยให้มาเรียนรู้ แชร์ประสบการณ์ และเติบโตไปด้วยกัน
+        </p>
+        {/* Search bar (ยังค้นหาไม่ได้จริง) */}
+        <div className="mt-8 flex max-w-2xl gap-2">
+          <div className="relative flex-1">
+            <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              placeholder="ช่วงนี้คุณกำลังสนใจเรื่องอะไรอยู่?"
+              className="h-15 bg-background pl-10"
+            />
           </div>
+          <Button size="lg" className="h-15 px-6">ค้นหา</Button>
         </div>
-      </section>
 
-      {/* 02 · Featured Articles */}
-      <section className="mx-auto max-w-6xl px-6 pt-24">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="mb-2 text-sm text-muted-foreground">Editor's Picks</p>
-            <h2 className="font-display text-2xl sm:text-3xl">Latest Highlights</h2>
-          </div>
-          <Button variant="link" className="px-0" asChild>
-            <Link to="/articles">View all <ArrowRight /></Link>
-          </Button>
-        </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((article) => (
-            <ArticleCard key={article.id} article={article} />
-          ))}
-        </div>
-      </section>
-
-      {/* 03 · Categories */}
-      <section className="mx-auto max-w-6xl px-6 pt-24">
-        <div className="mb-10">
-          <p className="mb-2 text-sm text-muted-foreground">Categories</p>
-          <h2 className="font-display text-2xl sm:text-3xl">Explore by Topics</h2>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((category, i) => (
-            <CategoryCard key={category.name} category={category} number={i + 1} />
-          ))}
-        </div>
-      </section>
+        {/* Popular tags */}
+        <div className="mt-4 flex max-w-2xl flex-wrap items-center gap-2">
+        {popularTags.map((tag) => (
+        <Button key={tag} variant="outline" size="sm" className="rounded-full bg-background/70">
+        {tag}
+        </Button>
+  ))}
+</div>
+      </div>
+    </section>
+    <ArticleSection/>
     </>
   );
 }
+
+export default Home

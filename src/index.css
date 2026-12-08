@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Boldonse&family=Outfit:wght@300;400;500;600&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -8,28 +8,66 @@
 
 @theme {
   /* ฟอนต์ */
-  --font-sans: "Outfit", sans-serif;
-  --font-display: "Boldonse", sans-serif;
+  --font-sans: "Noto Sans Thai Looped", sans-serif;
+  --font-display: "Poppins", sans-serif;
 
-  /* สี */
-  --color-background: #fdfbf8;
-  --color-foreground: #1f1a17;
-  --color-card: #ffffff;
-  --color-card-foreground: #1f1a17;
-  --color-popover: #ffffff;
-  --color-popover-foreground: #1f1a17;
-  --color-primary: #e876a8;
-  --color-primary-foreground: #ffffff;
-  --color-secondary: #f4efe8;
-  --color-secondary-foreground: #1f1a17;
-  --color-muted: #f4efe8;
-  --color-muted-foreground: #6f6760;
-  --color-accent: #fdebe6;
-  --color-accent-foreground: #1f1a17;
-  --color-destructive: #d93f3f;
-  --color-border: #ebe5dd;
-  --color-input: #e2dbd2;
-  --color-ring: #e876a8;
+  /* ===== Layer 1: Palette — raw colors, named by appearance =====
+     Only this layer holds hex codes. Higher number = darker. */
+
+  /* blossom: brand pink */
+  --color-blossom-100: #fae5ef;
+  --color-blossom-300: #f2c0d6;
+  --color-blossom-500: #e876a8;
+  --color-blossom-800: #9b2759;
+
+  /* ash: pink-tinted neutrals */
+  --color-ash-50: #fdfbfc;
+  --color-ash-100: #f8f0f3;
+  --color-ash-200: #efe1e7;
+  --color-ash-300: #e6d6dd;
+  --color-ash-600: #705c65;
+  --color-ash-950: #1e1519;
+
+  /* cherry: errors & warnings */
+  --color-cherry-600: #d93f3f;
+
+  /* ===== Layer 2: Roles — named by purpose, point to the palette =====
+     Components use these names only (bg-primary, text-muted-foreground...).
+     Rule: every surface color has a readable -foreground pair. */
+
+  /* page */
+  --color-background: var(--color-ash-50);
+  --color-foreground: var(--color-ash-950);
+
+  /* cards & popups (dropdowns, menus) */
+  --color-card: var(--color-white);
+  --color-card-foreground: var(--color-ash-950);
+  --color-popover: var(--color-white);
+  --color-popover-foreground: var(--color-ash-950);
+
+  /* brand: main buttons, links, highlights */
+  --color-primary: var(--color-blossom-500);
+  --color-primary-foreground: var(--color-white);
+  --color-primary-soft: var(--color-blossom-300);   /* borders & faint highlights, not for text */
+  --color-primary-strong: var(--color-blossom-800); /* text on pink backgrounds */
+
+  /* quiet surfaces: secondary buttons, subtle backgrounds */
+  --color-secondary: var(--color-ash-100);
+  --color-secondary-foreground: var(--color-ash-950);
+  --color-muted: var(--color-ash-100);
+  --color-muted-foreground: var(--color-ash-600);   /* captions, placeholders */
+
+  /* hover states (outline/ghost buttons, menu items), badges */
+  --color-accent: var(--color-blossom-100);
+  --color-accent-foreground: var(--color-ash-950);
+
+  /* errors */
+  --color-destructive: var(--color-cherry-600);
+
+  /* lines & focus */
+  --color-border: var(--color-ash-200);
+  --color-input: var(--color-ash-300);              /* input field borders */
+  --color-ring: var(--color-blossom-500);           /* focus outline */
 }
 
 @layer base {
