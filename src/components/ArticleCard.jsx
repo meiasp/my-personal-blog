@@ -1,5 +1,6 @@
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Heart, MessageCircle } from "lucide-react"
 
 export default function ArticleCard({ article }) {
   return (
@@ -11,6 +12,15 @@ export default function ArticleCard({ article }) {
         </Badge>
         <CardTitle>{article.title}</CardTitle>
       </CardHeader>
+      <CardContent className="mt-auto flex items-center gap-4 text-sm text-muted-foreground">
+        <span className="flex items-center gap-1">
+          <Heart className="size-4" /> {article.likes}
+        </span>
+        <span className="flex items-center gap-1">
+          <MessageCircle className="size-4" /> {article.comments}
+        </span>
+        <span className="ml-auto">{article.publishedAt}</span>
+      </CardContent>
     </Card>
   );
 }

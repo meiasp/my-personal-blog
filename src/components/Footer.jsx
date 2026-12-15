@@ -4,7 +4,6 @@ Source: https://www.svgrepo.com/svg/394174/github/
 License: MIT — https://www.svgrepo.com/page/licensing/#MIT
 Author/source link: https://github.com/kenangundogan/fontisto
 Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools  */
-import { useId } from "react";
 
 function GithubIcon(props) {
    return (
@@ -24,8 +23,6 @@ function GithubIcon(props) {
     );
   }
 
-
-// ยังไม่ใส่ลิงก์จริง: ใส่ URL ตรง link ทีหลังได้เลย
 const socials = [
   { name: "GitHub", link: "https://github.com/meiasp", icon: GithubIcon },
   { name: "LinkedIn", link: "https://www.linkedin.com/in/thanaporn-meiji/", icon: LinkedinIcon },
@@ -35,9 +32,8 @@ export default function Footer() {
   return (
     <footer className="mt-24 border-t">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between">
-        {/* แบรนด์ */}
         <div>
-          <p className="mb-2 font-display font-bold text-2xl">RE:RENDER</p>
+          <p className="mb-2 font-display font-bold text-2xl">Brushbox</p>
         </div>
 
         {/* ไอคอนโซเชียล */}
