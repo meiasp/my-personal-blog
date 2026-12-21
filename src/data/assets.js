@@ -1,8 +1,8 @@
 export const assets = [
   {
     id: 1,
-    title: "ชุดบรัชสีน้ำนุ่มละมุน 24 แบบ",
-    cover: "https://picsum.photos/seed/brushbox-asset-1/800/500",
+    title: "🐛꙳ Potato Brush Procreata🍎⌇",
+    cover: "https://scontent.fbkk28-1.fna.fbcdn.net/v/t39.99422-6/938101124_2209945456399076_3080398429961592854_n.png?stp=dst-jpg_tt6&cstp=mx1280x1280&ctp=s1280x1280&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=aa7b47&_nc_eui2=AeGllnepdZ1HTUKJGIJpwBWY6ivUgwhuSA_qK9SDCG5IDwYqogI6iG6C3RO6x1aXFbcu5jD-2XdYOyaUxQ5ruEHk&_nc_ohc=MBDexgXIQNgQ7kNvwFI-nla&_nc_oc=Adr603VuKaUBM5Pp931h-q2ScpHFcrSmcgTz0tBX_a2Lt7wTxyclo3_eD43GoW6jDYI&_nc_zt=14&_nc_ht=scontent.fbkk28-1.fna&_nc_gid=92STYP8DnNGD34Df4YZU2A&_nc_ss=7b3a8&oh=00_AQWJk38pQfI_nM-XRuKFzU6ovisqzZ-tO_cYCKYNln_FYQ&oe=6B27E629",
     category: "บรัช",
     like: 342,
     downloaded: 1280,
@@ -11,8 +11,8 @@ export const assets = [
   },
   {
     id: 2,
-    title: "บรัชลายเส้นดินสอสำหรับ Procreate",
-    cover: "https://picsum.photos/seed/brushbox-asset-2/800/500",
+    title: "Base : Christmas 🎄☃️",
+    cover: "https://scontent.fbkk28-1.fna.fbcdn.net/v/t39.30808-6/939741797_122274841094114453_2749505619259699849_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1536&ctp=s2048x1536&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=aa7b47&_nc_eui2=AeGnimGsl6abJ-IKcynefBTAS73LgWgCndJLvcuBaAKd0nesj7n9vKBIojHk2BMu8eWes1fecQIFuobSAiW_mqx0&_nc_ohc=bsYHXYHV1_sQ7kNvwHhfqcm&_nc_oc=AdphRTU-d5ApGgKM6W8BQcJ2iCbfGKvBsRbEwPPMhdPJ-NNuyeDRC3wrm4MoF0sa2PU&_nc_zt=23&_nc_ht=scontent.fbkk28-1.fna&_nc_gid=xtqnaE0DazaijwydDYrSSg&_nc_ss=7b3a8&oh=00_AQXgqyDzv-cKJ14TgLqhtck6Pj6x3cRt3dTcoQ9ROwc4zg&oe=6B27E49C",
     category: "บรัช",
     like: 128,
     downloaded: 540,
@@ -21,8 +21,8 @@ export const assets = [
   },
   {
     id: 3,
-    title: "บรัช Texture กระดาษและผ้าใบ",
-    cover: "https://picsum.photos/seed/brushbox-asset-3/800/500",
+    title: "Chibi Christmas Base ‧₊˚🎄✩ ₊˚🦌⊹♡",
+    cover: "https://scontent.fbkk28-1.fna.fbcdn.net/v/t39.30808-6/932201001_1665601201707439_6690975969680416979_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s1920x1080&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=aa7b47&_nc_eui2=AeHxBTk9iDeB3NW7L5_9YH_Vwl6oVl8wB83CXqhWXzAHzRHTViAmF587iKGl7ELYiOWKKuDwI2AseAm-4DFT47Uj&_nc_ohc=HM02itOIVrQQ7kNvwFXCVJB&_nc_oc=AdoBN_GP_CqJhbKPmqfneTybQSrHIo1EggWK6dujxMnqhOEDgcv5AjtkKzBn_Ah_Lno&_nc_zt=23&_nc_ht=scontent.fbkk28-1.fna&_nc_gid=yMrFo9eA7MeB5_6kUqefqg&_nc_ss=7b3a8&oh=00_AQX5ObDle2w45Zf1hUbBIOFmxZylU7GObaCAb0uAVZ7o5A&oe=6B27DCC0",
     category: "บรัช",
     like: 96,
     downloaded: 410,
@@ -31,9 +31,9 @@ export const assets = [
   },
   {
     id: 4,
-    title: "พาเลทสีโทนพาสเทลสำหรับงานคาวาอี้",
-    cover: "https://picsum.photos/seed/brushbox-asset-4/800/500",
-    category: "อุปกรณ์วาดรูป",
+    title: "บรัช 3D A-Z Brush Procreate 🍀",
+    cover: "https://scontent.fbkk28-1.fna.fbcdn.net/v/t39.30808-6/934601000_1893227801676932_1257199176994251320_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s1080x1080&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=aa7b47&_nc_eui2=AeH9SXgPDZw0QK93jjMxSkuPNrxyj9vKZX82vHKP28plfw3FayBb1iKUsQ3FGQdAGxDOxKJVGMMhjz23St71uzKH&_nc_ohc=1yCQlziIrGMQ7kNvwEM4Asl&_nc_oc=AdrgrGhV8LMLA_T6QZwlfZPGhIHxRNlnCQD1OY30QqElwcg-iMWwW1HeC7iVFnGevao&_nc_zt=23&_nc_ht=scontent.fbkk28-1.fna&_nc_gid=aPX8lfQ63d5gWLwVYMbfnQ&_nc_ss=7b3a8&oh=00_AQWlH20uAjOBObxLtVGkEpe8-SlUtXct3VKAwZUjBK4-sw&oe=6B27FEFA",
+    category: "บรัช",
     like: 215,
     downloaded: 870,
     link: "https://example.com/assets/4",
@@ -42,8 +42,8 @@ export const assets = [
   {
     id: 5,
     title: "ไกด์มุมมอง Perspective Grid 3 จุด",
-    cover: "https://picsum.photos/seed/brushbox-asset-5/800/500",
-    category: "อุปกรณ์วาดรูป",
+    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSe6x8D8PIdLJExabRDbzABB2A_cKw_Kj_wF6LPm0FlOGyWYp97zLWjDek&s=10",
+    category: "เครื่องมือช่วยวาด",
     like: 74,
     downloaded: 320,
     link: "https://example.com/assets/5",

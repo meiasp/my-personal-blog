@@ -1,10 +1,13 @@
+import { Link } from "react-router-dom";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Heart, MessageCircle } from "lucide-react"
 
 export default function ArticleCard({ article }) {
   return (
-    <Card className="transition-shadow hover:ring-2 hover:ring-primary-soft">
+    // ทั้งการ์ดเป็นลิงก์ไปหน้ารายละเอียด
+    <Link to={`/explore/articles/${article.id}`} className="block h-full">
+    <Card className="h-full transition-shadow hover:ring-2 hover:ring-primary-soft">
       <img src={article.cover} alt="" />
       <CardHeader>
         <Badge className="border-transparent bg-accent text-primary-strong">
@@ -22,5 +25,6 @@ export default function ArticleCard({ article }) {
         <span className="ml-auto">{article.publishedAt}</span>
       </CardContent>
     </Card>
+    </Link>
   );
 }

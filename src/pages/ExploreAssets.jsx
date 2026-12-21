@@ -1,7 +1,7 @@
-  import ArticleSection from "@/components/ArticleSection"
+  import AssetSection from "@/components/AssetSection"
   
   export default function ExploreAssets() {
       return (
-          <ArticleSection title="Explore Assets" showViewAll={false}/>
+          <AssetSection title="คลังงานศิลป์" showViewAll={false}/>
       );
     }

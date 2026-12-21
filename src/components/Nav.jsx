@@ -14,7 +14,7 @@ import {
 const navLinks = [
   { name: "Home", link: "/" },
   { name: "Explore Assets", link: "/explore/assets" },
-  { name: "Seek Artist", link: "/explore/artist" },
+  { name: "Explore Articles", link: "/explore/articles" },
 ];
 
 export default function Nav() {

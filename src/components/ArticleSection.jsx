@@ -39,7 +39,6 @@ export default function ArticleSection({ title, showViewAll = true, limit}) {
       </div>
 
       <div className="mb-6 flex flex-col gap-3 rounded-2xl bg-muted p-2 sm:flex-row sm:items-center sm:justify-between">
-        {/* แท็บ: แสดงเฉพาะจอใหญ่ (sm ขึ้นไป) */}
         <Tabs value={selected} onValueChange={setSelected} className="hidden sm:flex">
           <TabsList className="h-auto flex-wrap bg-transparent p-0">
             {categories.map((tag) => (
