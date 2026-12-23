@@ -8,7 +8,8 @@ export default function ArticleCard({ article }) {
     // ทั้งการ์ดเป็นลิงก์ไปหน้ารายละเอียด
     <Link to={`/explore/articles/${article.id}`} className="block h-full">
     <Card className="h-full transition-shadow hover:ring-2 hover:ring-primary-soft">
-      <img src={article.cover} alt="" />
+      {/* aspect-video + object-cover: รูปทุกใบเป็นสัดส่วนเดียวกัน (ครอปส่วนเกิน) การ์ดในแถวเดียวกันเลยไม่ยืด */}
+      <img src={article.cover} alt={article.title} className="aspect-video w-full object-cover" />
       <CardHeader>
         <Badge className="border-transparent bg-accent text-primary-strong">
           {article.category}
