@@ -5,6 +5,17 @@ import { Button } from "@/components/ui/button";
 import ArticleCard from "@/components/ArticleCard";
 import AuthorCard from "@/components/AuthorCard";
 import { articles } from "@/data/articles";
+import {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
+} from "@/components/ui/alert-dialog";
 
 // เนื้อหาตัวอย่าง (ใน data ยังไม่มีเนื้อหาบทความจริง)
 const sampleParagraphs = [
@@ -18,6 +29,8 @@ const sampleComments = [
   { id: 1, name: "มะลิ", text: "อ่านแล้วเข้าใจง่ายมากเลยค่ะ ขอบคุณที่แชร์นะคะ" },
   { id: 2, name: "เคน", text: "ลองทำตามแล้วงานดูมีมิติขึ้นจริง 👍" },
 ];
+
+const isLoggedIn = false;
 
 // หน้ารายละเอียดบทความ: /explore/articles/:id
 export default function ArticleDetail() {
@@ -89,7 +102,27 @@ export default function ArticleDetail() {
                 placeholder="แสดงความคิดเห็น..."
                 className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
               />
-              <Button className="self-end">ส่งความคิดเห็น</Button>
+              {isLoggedIn ? 
+              (<Button className="self-end">แสดงความคิดเห็น</Button>) : 
+              (<AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button className="self-end">ส่งความคิดเห็น</Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>เข้าสู่ระบบก่อนแสดงความคิดเห็น</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      สมาชิก Brushbox เท่านั้นที่แสดงความคิดเห็นได้ เข้าสู่ระบบหรือสมัครสมาชิกฟรีได้เลย
+                    </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>ไว้ทีหลัง</AlertDialogCancel>
+                  <AlertDialogAction asChild>
+                    <Link to="/login">ไปหน้าเข้าสู่ระบบ</Link>
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>)}
             </div>
             <div className="space-y-4">
               {sampleComments.map((comment) => (

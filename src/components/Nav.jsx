@@ -39,7 +39,9 @@ export default function Nav() {
         </ul>
 
         <div className="hidden items-center gap-2 md:flex">
-          <Button variant="ghost" className="h-10 px-4">Login</Button>
+          <Button variant="ghost" className="h-10 px-4" asChild>
+            <Link to="/login">Login</Link>
+          </Button>
           <Button className="h-10 px-4">Sign Up</Button>
         </div>
         <Sheet>
@@ -69,7 +71,9 @@ export default function Nav() {
 
             {/* ปุ่มอยู่ล่างสุดของเมนู */}
             <div className="mt-auto flex flex-col gap-2 p-4">
-              <Button variant="outline" className="h-11">Login</Button>
+              <Button variant="outline" className="h-11" asChild>
+                <Link to="/login">Login</Link>
+              </Button>
               <Button className="h-11">Sign Up</Button>
             </div>
           </SheetContent>

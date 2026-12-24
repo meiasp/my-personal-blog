@@ -6,20 +6,28 @@ import ExploreArticles from "@/pages/ExploreArticles";
 import AssetDetail from "@/pages/AssetDetail";
 import ArticleDetail from "@/pages/ArticleDetail";
 import NotFound from "@/pages/NotFound";
+import Login from "@/pages/Login";
+import FlowerCursor from "@/components/FlowerCursor";
 
 function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} /> {/*render home.jsx*/}
-        <Route path="/explore/assets" element={<ExploreAssets />} />
-        <Route path="/explore/articles" element={<ExploreArticles />} />
-        <Route path="/explore/assets/:assetid" element={<AssetDetail />} />
-        <Route path="/explore/articles/:id" element={<ArticleDetail />} />
-        {/* path="*" = URL อื่น ๆ ที่ไม่ตรงกับข้างบน ต้องอยู่ท้ายสุด */}
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <>
+      <FlowerCursor />
+
+      <Routes>
+        <Route path="/login" element={<Login />} />
+
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/explore/assets" element={<ExploreAssets />} />
+          <Route path="/explore/articles" element={<ExploreArticles />} />
+          <Route path="/explore/assets/:assetid" element={<AssetDetail />} />
+          <Route path="/explore/articles/:id" element={<ArticleDetail />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+
+      </Routes>
+    </>
   );
 }
 
