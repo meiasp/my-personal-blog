@@ -21,12 +21,10 @@ export default function Nav() {
   return (
     <header className="fixed inset-x-0 top-4 z-50 px-4">
       <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-xl border bg-background/70 px-5 py-3 backdrop-blur-md">
-        {/* โลโก้ */}
         <Link to="/" className="font-display font-bold text-lg tracking-tight">
           Brushbox
         </Link>
 
-        {/* ลิงก์หลัก: แสดงเฉพาะจอใหญ่ (md ขึ้นไป) */}
         <ul className="hidden items-center gap-10 md:flex">
           {navLinks.map((item) => (
             <li key={item.name}>
@@ -40,13 +38,10 @@ export default function Nav() {
           ))}
         </ul>
 
-        {/* ปุ่ม: แสดงเฉพาะจอใหญ่ (ยังไม่มีระบบสมาชิก กดแล้วยังไม่ทำอะไร) */}
         <div className="hidden items-center gap-2 md:flex">
           <Button variant="ghost" className="h-10 px-4">Login</Button>
           <Button className="h-10 px-4">Sign Up</Button>
         </div>
-
-        {/* เมนู 3 ขีด: แสดงเฉพาะจอเล็ก (md:hidden = ซ่อนตอนจอใหญ่) */}
         <Sheet>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" className="md:hidden" aria-label="เปิดเมนู">

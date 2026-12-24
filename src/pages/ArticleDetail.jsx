@@ -2,8 +2,8 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Heart, MessageCircle, Share2, CalendarDays } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import ArticleCard from "@/components/ArticleCard";
+import AuthorCard from "@/components/AuthorCard";
 import { articles } from "@/data/articles";
 
 // เนื้อหาตัวอย่าง (ใน data ยังไม่มีเนื้อหาบทความจริง)
@@ -41,74 +41,80 @@ export default function ArticleDetail() {
 
   return (
     <>
-      <article className="mx-auto max-w-3xl px-6 pt-8">
+      <div className="mx-auto max-w-6xl px-6 pt-8">
         {/* ลิงก์กลับ */}
         <Button variant="ghost" className="mb-6 -ml-3 text-muted-foreground" asChild>
           <Link to="/explore/articles"><ArrowLeft /> บทความทั้งหมด</Link>
         </Button>
 
-        {/* หัวบทความ */}
-        <Badge className="mb-4 border-transparent bg-accent text-primary-strong">{article.category}</Badge>
-        <h1 className="mb-4 font-display text-3xl font-bold leading-tight md:text-5xl">{article.title}</h1>
-        <div className="mb-8 flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
-          <span className="flex items-center gap-1.5"><CalendarDays className="size-4" /> {article.publishedAt}</span>
-          <span className="flex items-center gap-1.5"><Heart className="size-4" /> {article.likes}</span>
-          <span className="flex items-center gap-1.5"><MessageCircle className="size-4" /> {article.comments}</span>
-        </div>
-
-        {/* รูปปก */}
-        <img src={article.cover} alt={article.title} className="mb-10 aspect-video w-full rounded-2xl object-cover" />
-
-        {/* เนื้อหา */}
-        <div className="space-y-6 text-lg leading-relaxed text-foreground/90">
-          {sampleParagraphs.map((text, index) => (
-            <p key={index}>{text}</p>
-          ))}
-        </div>
-
-        {/* แถบ Like / Share (ยังกดไม่ได้จริง) */}
-        <div className="my-10 flex items-center gap-3 border-y py-4">
-          <Button variant="outline"><Heart /> ถูกใจ {article.likes}</Button>
-          <Button variant="outline"><Share2 /> แชร์</Button>
-        </div>
-
-        {/* ข้อมูลผู้เขียน */}
-        <Card className="mb-12 flex-row items-center gap-4 p-5">
-          <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary font-display text-xl font-bold text-primary-foreground">
-            B
-          </div>
-          <div>
-            <p className="font-semibold">ทีม Brushbox</p>
-            <p className="text-sm text-muted-foreground">
-              รวบรวมเทคนิค เครื่องมือ และเรื่องราวสำหรับนักวาดสายผลิตไทย
-            </p>
-          </div>
-        </Card>
-
-        {/* ความคิดเห็น */}
-        <h2 className="mb-4 font-display text-2xl font-bold">ความคิดเห็น ({sampleComments.length})</h2>
-        <div className="mb-6 flex flex-col gap-3">
-          <textarea
-            rows={3}
-            placeholder="แสดงความคิดเห็น..."
-            className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-          />
-          <Button className="self-end">ส่งความคิดเห็น</Button>
-        </div>
-        <div className="space-y-4">
-          {sampleComments.map((comment) => (
-            <div key={comment.id} className="flex gap-3">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-primary-strong">
-                {comment.name[0]}
-              </div>
-              <div className="rounded-xl bg-muted px-4 py-2">
-                <p className="text-sm font-semibold">{comment.name}</p>
-                <p className="text-sm">{comment.text}</p>
-              </div>
+        {/* 2 คอลัมน์: บทความ (ซ้าย) + ผู้เขียน (ขวา) / มือถือเรียงลงมาคอลัมน์เดียว */}
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px]">
+          {/* ===== คอลัมน์ซ้าย: บทความ ===== */}
+          <article>
+            {/* หัวบทความ */}
+            <Badge className="mb-4 border-transparent bg-accent text-primary-strong">{article.category}</Badge>
+            <h1 className="mb-4 font-display text-3xl font-bold leading-tight md:text-5xl">{article.title}</h1>
+            <div className="mb-8 flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
+              <span className="flex items-center gap-1.5"><CalendarDays className="size-4" /> {article.publishedAt}</span>
+              <span className="flex items-center gap-1.5"><Heart className="size-4" /> {article.likes}</span>
+              <span className="flex items-center gap-1.5"><MessageCircle className="size-4" /> {article.comments}</span>
             </div>
-          ))}
+
+            {/* รูปปก */}
+            <img src={article.cover} alt={article.title} className="mb-10 aspect-video w-full rounded-2xl object-cover" />
+
+            {/* เนื้อหา */}
+            <div className="space-y-6 text-lg leading-relaxed text-foreground/90">
+              {sampleParagraphs.map((text, index) => (
+                <p key={index}>{text}</p>
+              ))}
+            </div>
+
+            {/* แถบ Like / Share (ยังกดไม่ได้จริง) */}
+            <div className="my-10 flex items-center gap-3 border-y py-4">
+              <Button variant="outline"><Heart /> ถูกใจ {article.likes}</Button>
+              <Button variant="outline"><Share2 /> แชร์</Button>
+            </div>
+
+            {/* การ์ดผู้เขียน (มือถือ): แสดงตรงนี้ก่อนความคิดเห็น / จอใหญ่ซ่อน เพราะไปอยู่คอลัมน์ขวาแล้ว */}
+            <div className="mb-12 lg:hidden">
+              <AuthorCard authorId={article.authorId} />
+            </div>
+
+            {/* ความคิดเห็น */}
+            <h2 className="mb-4 font-display text-2xl font-bold">ความคิดเห็น ({sampleComments.length})</h2>
+            <div className="mb-6 flex flex-col gap-3">
+              <textarea
+                rows={3}
+                placeholder="แสดงความคิดเห็น..."
+                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              />
+              <Button className="self-end">ส่งความคิดเห็น</Button>
+            </div>
+            <div className="space-y-4">
+              {sampleComments.map((comment) => (
+                <div key={comment.id} className="flex gap-3">
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-primary-strong">
+                    {comment.name[0]}
+                  </div>
+                  <div className="rounded-xl bg-muted px-4 py-2">
+                    <p className="text-sm font-semibold">{comment.name}</p>
+                    <p className="text-sm">{comment.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </article>
+
+          {/* ===== คอลัมน์ขวา: ผู้เขียน (จอใหญ่เท่านั้น) ===== */}
+          {/* sticky = เลื่อนอ่านแล้วการ์ดยังค้างอยู่ด้านบน / top-28 = เว้นที่ให้ Nav */}
+          <aside className="hidden lg:block">
+            <div className="sticky top-28">
+              <AuthorCard authorId={article.authorId} />
+            </div>
+          </aside>
         </div>
-      </article>
+      </div>
 
       {/* บทความอื่น */}
       <section className="mx-auto max-w-6xl px-6 pt-20">

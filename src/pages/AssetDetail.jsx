@@ -4,6 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import AssetCard from "@/components/AssetCard";
 import { assets } from "@/data/assets";
+import ArtistLabel from "@/components/ArtistLabel";
+import NotFound from "./NotFound";
 
 const badgeLabels = {
   popular: "🔥 ยอดนิยม",
@@ -11,23 +13,14 @@ const badgeLabels = {
   promoted: "⭐ แนะนำ",
 };
 
-// หน้ารายละเอียด asset: /explore/assets/:id
 export default function AssetDetail() {
-  // useParams = อ่านค่าจาก URL เช่น /explore/assets/3 → id = "3"
-  const { id } = useParams();
+  const { assetid } = useParams();
 
-  // หา asset ที่ id ตรงกัน (id ใน URL เป็นข้อความ เลยแปลงเป็นตัวเลขด้วย Number)
-  const asset = assets.find((item) => item.id === Number(id));
+  const asset = assets.find((item) => item.id === Number(assetid));
 
-  // ถ้าไม่เจอ (เช่นพิมพ์ id ที่ไม่มีอยู่จริง)
   if (!asset) {
     return (
-      <section className="mx-auto max-w-6xl px-6 py-24 text-center">
-        <h1 className="mb-4 font-display text-3xl font-bold">ไม่พบ asset นี้</h1>
-        <Button asChild>
-          <Link to="/explore/assets">กลับไปหน้าคลังงานศิลป์</Link>
-        </Button>
-      </section>
+      <NotFound title="ไม่พบ asset นี้" buttonLabel="กลับไปหน้า Explore Assets"/>
     );
   }
 
@@ -60,8 +53,8 @@ export default function AssetDetail() {
             {asset.title}
           </h1>
 
-          {/* สถิติ */}
           <div className="mb-6 flex items-center gap-5 text-muted-foreground">
+            <ArtistLabel artistId={asset.artistId} size="md"></ArtistLabel>
             <span className="flex items-center gap-1.5"><Heart className="size-4" /> {asset.like} ถูกใจ</span>
             <span className="flex items-center gap-1.5"><Download className="size-4" /> {asset.downloaded} ดาวน์โหลด</span>
           </div>

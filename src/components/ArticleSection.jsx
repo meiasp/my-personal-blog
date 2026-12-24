@@ -10,17 +10,17 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
 } from "@/components/ui/dropdown-menu";
-import { categories } from "@/data/categories";
+import { articleCategories } from "@/data/categories";
 import { articles } from "@/data/articles";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function ArticleSection({ title, showViewAll = true, limit}) {
-  const [selected, setSelected] = useState(categories[0]);
+  const [selected, setSelected] = useState(articleCategories[0]);
   const [searchWord, setSearchWord] = useState("");
   const keywords = searchWord.trim().toLowerCase();
-  // const filtered = selected === categories[0] ? articles : articles.filter((article) => article.category === selected);
   const filtered = articles.filter((article) => {
-    const matchCategory = selected === categories[0] || article.category === selected;
+    const matchCategory = selected === articleCategories[0] || article.category === selected;
     const matchKeyword = article.title.toLowerCase().includes(keywords);
     return matchCategory && matchKeyword;
   })
@@ -33,7 +33,7 @@ export default function ArticleSection({ title, showViewAll = true, limit}) {
         <h2 className="font-display font-bold text-3xl leading-tight md:text-4xl">{title}</h2>
         {showViewAll && (
           <Button variant="link" className="px-0" asChild>
-            <a href="/articlelist">View all <ArrowRight /></a>
+            <Link to="/explore/articles">View All <ArrowRight/></Link>
           </Button>
         )}
       </div>
@@ -41,7 +41,7 @@ export default function ArticleSection({ title, showViewAll = true, limit}) {
       <div className="mb-6 flex flex-col gap-3 rounded-2xl bg-muted p-2 sm:flex-row sm:items-center sm:justify-between">
         <Tabs value={selected} onValueChange={setSelected} className="hidden sm:flex">
           <TabsList className="h-auto flex-wrap bg-transparent p-0">
-            {categories.map((tag) => (
+            {articleCategories.map((tag) => (
               <TabsTrigger key={tag} value={tag} className="px-4 py-2">
                 {tag}
               </TabsTrigger>
@@ -63,7 +63,7 @@ export default function ArticleSection({ title, showViewAll = true, limit}) {
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-(--radix-dropdown-menu-trigger-width)">
             <DropdownMenuRadioGroup value={selected} onValueChange={setSelected}>
-              {categories.map((tag) => (
+              {articleCategories.map((tag) => (
                 <DropdownMenuRadioItem key={tag} value={tag}>
                   {tag}
                 </DropdownMenuRadioItem>
