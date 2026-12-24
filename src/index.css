@@ -15,14 +15,14 @@
      Only this layer holds hex codes. Higher number = darker. */
 
   /* blossom: brand pink */
-  --color-blossom-100: #fae5ef;
+  --color-blossom-100: #feeef6;
   --color-blossom-300: #f2c0d6;
   --color-blossom-500: #e876a8;
   --color-blossom-800: #9b2759;
 
   /* ash: pink-tinted neutrals */
   --color-ash-50: #fdfbfc;
-  --color-ash-100: #f8f0f3;
+  --color-ash-100: #fbf3f7;
   --color-ash-200: #efe1e7;
   --color-ash-300: #e6d6dd;
   --color-ash-600: #705c65;

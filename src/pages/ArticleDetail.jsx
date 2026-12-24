@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Heart, MessageCircle, Share2, CalendarDays } from "lucide-react";
+import { ArrowLeft, Heart, MessageCircle, Share2, CalendarDays} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import ArticleCard from "@/components/ArticleCard";
@@ -16,6 +16,7 @@ import {
   AlertDialogCancel,
   AlertDialogAction,
 } from "@/components/ui/alert-dialog";
+import { handleCopyLink } from "@/lib/copyLink";
 
 // เนื้อหาตัวอย่าง (ใน data ยังไม่มีเนื้อหาบทความจริง)
 const sampleParagraphs = [
@@ -32,12 +33,10 @@ const sampleComments = [
 
 const isLoggedIn = false;
 
-// หน้ารายละเอียดบทความ: /explore/articles/:id
 export default function ArticleDetail() {
-  // อ่าน id จาก URL เช่น /explore/articles/2 → id = "2"
+
   const { id } = useParams();
   const article = articles.find((item) => item.id === Number(id));
-
   if (!article) {
     return (
       <section className="mx-auto max-w-3xl px-6 py-24 text-center">
@@ -49,7 +48,6 @@ export default function ArticleDetail() {
     );
   }
 
-  // บทความอื่น 3 อัน (ไม่เอาอันที่เปิดอยู่)
   const related = articles.filter((item) => item.id !== article.id).slice(0, 3);
 
   return (
@@ -86,7 +84,8 @@ export default function ArticleDetail() {
             {/* แถบ Like / Share (ยังกดไม่ได้จริง) */}
             <div className="my-10 flex items-center gap-3 border-y py-4">
               <Button variant="outline"><Heart /> ถูกใจ {article.likes}</Button>
-              <Button variant="outline"><Share2 /> แชร์</Button>
+              <Button variant="outline" onClick={handleCopyLink}><Share2 /> คัดลอกลิงค์</Button>
+              
             </div>
 
             {/* การ์ดผู้เขียน (มือถือ): แสดงตรงนี้ก่อนความคิดเห็น / จอใหญ่ซ่อน เพราะไปอยู่คอลัมน์ขวาแล้ว */}
@@ -94,7 +93,6 @@ export default function ArticleDetail() {
               <AuthorCard authorId={article.authorId} />
             </div>
 
-            {/* ความคิดเห็น */}
             <h2 className="mb-4 font-display text-2xl font-bold">ความคิดเห็น ({sampleComments.length})</h2>
             <div className="mb-6 flex flex-col gap-3">
               <textarea
@@ -139,17 +137,15 @@ export default function ArticleDetail() {
             </div>
           </article>
 
-          {/* ===== คอลัมน์ขวา: ผู้เขียน (จอใหญ่เท่านั้น) ===== */}
-          {/* sticky = เลื่อนอ่านแล้วการ์ดยังค้างอยู่ด้านบน / top-28 = เว้นที่ให้ Nav */}
           <aside className="hidden lg:block">
             <div className="sticky top-28">
               <AuthorCard authorId={article.authorId} />
             </div>
           </aside>
+
         </div>
       </div>
 
-      {/* บทความอื่น */}
       <section className="mx-auto max-w-6xl px-6 pt-20">
         <h2 className="mb-6 font-display text-2xl font-bold">บทความอื่นที่น่าสนใจ</h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

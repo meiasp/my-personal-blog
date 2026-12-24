@@ -9,11 +9,13 @@ import NotFound from "@/pages/NotFound";
 import Login from "@/pages/Login";
 import Signup from "@/pages/Signup";
 import FlowerCursor from "@/components/FlowerCursor";
+import { Toaster } from "@/components/ui/sonner";
 
 function App() {
   return (
     <>
       <FlowerCursor />
+      <Toaster position="bottom-right" />
 
       <Routes>
         <Route path="/login" element={<Login />} />

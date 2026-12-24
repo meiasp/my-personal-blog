@@ -6,6 +6,7 @@ import AssetCard from "@/components/AssetCard";
 import { assets } from "@/data/assets";
 import ArtistLabel from "@/components/ArtistLabel";
 import NotFound from "./NotFound";
+import { handleCopyLink } from "@/lib/copyLink";
 
 const badgeLabels = {
   popular: "🔥 ยอดนิยม",
@@ -75,7 +76,7 @@ export default function AssetDetail() {
             <Button size="lg" variant="outline" className="size-12" aria-label="ถูกใจ">
               <Heart />
             </Button>
-            <Button size="lg" variant="outline" className="size-12" aria-label="แชร์">
+            <Button onClick={handleCopyLink} size="lg" variant="outline" className="size-12" aria-label="แชร์">
               <Share2 />
             </Button>
           </div>
