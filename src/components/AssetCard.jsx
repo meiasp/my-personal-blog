@@ -3,6 +3,7 @@ import { Heart, ExternalLink } from "lucide-react";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import ArtistLabel from "./ArtistLabel";
 
 // การ์ด asset 1 ใบ รับข้อมูลผ่าน props ชื่อ asset
 export default function AssetCard({ asset }) {
@@ -31,6 +32,7 @@ export default function AssetCard({ asset }) {
             {asset.title}
           </Link>
         </CardTitle>
+        <ArtistLabel artistId={asset.artistId}/>
       </CardHeader>
     </Card>
   );
