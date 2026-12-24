@@ -42,7 +42,9 @@ export default function Nav() {
           <Button variant="ghost" className="h-10 px-4" asChild>
             <Link to="/login">Login</Link>
           </Button>
-          <Button className="h-10 px-4">Sign Up</Button>
+          <Button className="h-10 px-4" asChild>
+            <Link to="/signup">Sign Up</Link>
+          </Button>
         </div>
         <Sheet>
           <SheetTrigger asChild>
