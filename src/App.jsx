@@ -7,6 +7,7 @@ import AssetDetail from "@/pages/AssetDetail";
 import ArticleDetail from "@/pages/ArticleDetail";
 import NotFound from "@/pages/NotFound";
 import Login from "@/pages/Login";
+import Signup from "@/pages/Signup";
 import FlowerCursor from "@/components/FlowerCursor";
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
 
       <Routes>
         <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup/>} />
 
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
