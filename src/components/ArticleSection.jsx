@@ -18,12 +18,19 @@ import { Link } from "react-router-dom";
 export default function ArticleSection({ title, showViewAll = true, limit}) {
   const [selected, setSelected] = useState(articleCategories[0]);
   const [searchWord, setSearchWord] = useState("");
+  const [isDropDownOpen, setIsDropDownOpen] = useState(false);
+
   const keywords = searchWord.trim().toLowerCase();
+
   const filtered = articles.filter((article) => {
-    const matchCategory = selected === articleCategories[0] || article.category === selected;
-    const matchKeyword = article.title.toLowerCase().includes(keywords);
-    return matchCategory && matchKeyword;
-  })
+  return selected === articleCategories[0] || article.category === selected;
+  });
+
+  const searchResults = articles.filter((article) => {
+  return (
+    article.title.toLowerCase().includes(keywords) || article.description.toLowerCase().includes(keywords)
+  );
+});
   
 
   return (
@@ -50,8 +57,31 @@ export default function ArticleSection({ title, showViewAll = true, limit}) {
         </Tabs>
 
         <div className="relative w-full sm:w-86">
-          <Input placeholder="ค้นหา" value={searchWord} onChange={(e)=> setSearchWord(e.target.value)}className="bg-background pr-9" />
+          <Input 
+            placeholder="ค้นหา" 
+            value={searchWord} 
+            onChange={(e)=> setSearchWord(e.target.value)} 
+            onFocus={()=> setIsDropDownOpen(true)}
+            onBlur={() => setIsDropDownOpen(false)}
+            className="bg-background pr-9" />
           <Search className="absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          {isDropDownOpen && keywords && (
+            <div onMouseDown={(e) => e.preventDefault()} className="absolute top-full right-0 left-0 z-20 mt-2 rounded-xl bg-card p-2 shadow-lg">
+              {searchResults.length === 0 ? (
+                <p className="px-3 py-2 text-sm text-muted-foreground">ไม่พบบทความ</p>
+              ) : (
+                searchResults.map((article) => (
+                  <Link
+                    key={article.id}
+                    to={`/explore/articles/${article.id}`}
+                    className="block rounded-lg px-3 py-2 text-sm hover:bg-muted"
+                  >
+                    {article.title}
+                  </Link>
+                ))
+              )}
+            </div>
+          )}
         </div>
 
         <DropdownMenu>
