@@ -15,6 +15,8 @@ export default function Signup() {
   const [email,setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
+  const role = email === "admin@brushbox.com" ? "admin" : "user";
+  const account = {name, email, password, role};
   
   function handleSubmit(e){
     e.preventDefault();
@@ -30,9 +32,8 @@ export default function Signup() {
       toast.error("กรอกรหัสผ่านไม่ตรงกัน")
       return;
     }
-    const account = {name, email, password};
-    localStorage.setItem("account", JSON.stringify(account))
 
+    localStorage.setItem("account", JSON.stringify(account))
     toast.success("สมัครสมาชิกสำเร็จ")
     navigate("/login")
   }

@@ -25,7 +25,7 @@ export default function Login() {
       toast.error("อีเมลหรือรหัสผ่านไม่ถูกต้อง")
       return;
     }
-    localStorage.setItem("currentUser", JSON.stringify({ name: account.name, email: account.email }))
+    localStorage.setItem("currentUser", JSON.stringify({ name: account.name, email: account.email, role: account.role }))
     toast.success("เข้าสู่ระบบสำเร็จ")
     navigate("/");
   }

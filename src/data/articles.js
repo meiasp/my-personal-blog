@@ -8,7 +8,8 @@ export const articles = [
     description: "เทคนิคจับคู่สีและใช้แสงเงา ให้ภาพแบนๆ ดูมีมิติและมีชีวิตขึ้นทันที",
     likes: 128,
     comments: 24,
-    publishedAt: "2026-12-08"
+    publishedAt: "2026-12-08",
+    status: "publish",
   },
   {
     id: 2,
@@ -19,7 +20,8 @@ export const articles = [
     description: "เล่าประสบการณ์เริ่มรับงานคอมมิชชั่นครั้งแรก ตั้งราคา หาลูกค้า และรับมือกับงานแก้",
     likes: 86,
     comments: 12,
-    publishedAt: "2026-12-06"
+    publishedAt: "2026-12-06",
+    status: "publish",
   },
   {
     id: 3,
@@ -30,7 +32,8 @@ export const articles = [
     description: "ลองใช้ iPad หลายรุ่นกับ Procreate จริง เปรียบเทียบจอ ปากกา และความคุ้มค่าสำหรับนักวาด",
     likes: 245,
     comments: 38,
-    publishedAt: "2026-12-04"
+    publishedAt: "2026-12-04",
+    status: "publish",
   },
   {
     id: 4,
@@ -41,7 +44,8 @@ export const articles = [
     description: "วิธีพาตัวเองออกจากช่วงตันไอเดีย ด้วยแบบฝึกวาดสั้นๆ และการพักอย่างถูกวิธี",
     likes: 312,
     comments: 56,
-    publishedAt: "2026-12-01"
+    publishedAt: "2026-12-01",
+    status: "publish",
   },
   {
     id: 5,
@@ -52,7 +56,8 @@ export const articles = [
     description: "เบื้องหลังการออกแบบตัวละครตั้งแต่ร่างไอเดีย เลือกรูปทรง ไปจนถึงชีตสีสุดท้าย",
     likes: 174,
     comments: 19,
-    publishedAt: "2026-11-28"
+    publishedAt: "2026-11-28",
+    status: "publish",
   },
   {
     id: 6,
@@ -63,6 +68,7 @@ export const articles = [
     description: "รวมเว็บไซต์และแหล่งรูปอ้างอิงที่นักวาดควรบุ๊กมาร์กไว้ เวลาต้องการแรงบันดาลใจ",
     likes: 93,
     comments: 8,
-    publishedAt: "2026-11-25"
+    publishedAt: "2026-11-25",
+    status: "publish",
   },
 ];

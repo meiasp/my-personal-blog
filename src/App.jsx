@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import FlowerCursor from "@/components/FlowerCursor";
 import Layout from "@/layouts/Layout";
@@ -13,6 +13,14 @@ import Signup from "@/pages/Signup";
 import Profile from "./pages/Profile";
 
 import Settings from "./pages/Settings";
+
+// หน้า admin
+import AdminLayout from "@/layouts/AdminLayout";
+import AdminArticles from "@/pages/admin/AdminArticles";
+import AdminCategories from "@/pages/admin/AdminCategories";
+import AdminProfile from "@/pages/admin/AdminProfile";
+import AdminNotifications from "@/pages/admin/AdminNotifications";
+import AdminResetPassword from "@/pages/admin/AdminResetPassword";
 
 function App() {
   return (
@@ -33,6 +41,15 @@ function App() {
           <Route path="/profile" element={<Profile/>}/>
           <Route path="/settings" element={<Settings/>}/>
           <Route path="*" element={<NotFound />} />
+        </Route>
+
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Navigate to="/admin/articles" />} />
+          <Route path="articles" element={<AdminArticles />} />
+          <Route path="categories" element={<AdminCategories />} />
+          <Route path="profile" element={<AdminProfile />} />
+          <Route path="notifications" element={<AdminNotifications />} />
+          <Route path="reset-password" element={<AdminResetPassword />} />
         </Route>
 
       </Routes>
