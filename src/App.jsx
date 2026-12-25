@@ -17,6 +17,7 @@ import Settings from "./pages/Settings";
 // หน้า admin
 import AdminLayout from "@/layouts/AdminLayout";
 import AdminArticles from "@/pages/admin/AdminArticles";
+import AdminArticlesCreate from "@/pages/admin/AdminArticlesCreate"
 import AdminCategories from "@/pages/admin/AdminCategories";
 import AdminProfile from "@/pages/admin/AdminProfile";
 import AdminNotifications from "@/pages/admin/AdminNotifications";
@@ -46,6 +47,7 @@ function App() {
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<Navigate to="/admin/articles" />} />
           <Route path="articles" element={<AdminArticles />} />
+          <Route path="articles/new" element={<AdminArticlesCreate />} />
           <Route path="categories" element={<AdminCategories />} />
           <Route path="profile" element={<AdminProfile />} />
           <Route path="notifications" element={<AdminNotifications />} />
