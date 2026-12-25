@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Menu } from "lucide-react";
+import { Menu, ChevronDown, UserRound, Settings, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -11,7 +11,15 @@ import {
   SheetClose,
 } from "@/components/ui/sheet";
 import { useState } from "react";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
 
 const navLinks = [
   { name: "Home", link: "/" },
@@ -19,7 +27,6 @@ const navLinks = [
   { name: "Explore Articles", link: "/explore/articles" },
 ];
 
-// รูป + ชื่อของคนที่ล็อกอินอยู่ (ใช้ตัวอักษรแรกของชื่อแทนรูป)
 function CurrentUserLabel({ name }) {
   return (
     <div className="flex items-center gap-2">
@@ -67,12 +74,45 @@ export default function Nav() {
         {/* ปุ่มด้านขวา (จอใหญ่): ล็อกอินแล้ว → ชื่อ + Logout / ยังไม่ล็อกอิน → Login + Sign Up */}
         <div className="hidden items-center gap-2 md:flex">
           {currentUser ? (
-            <>
-              <CurrentUserLabel name={currentUser.name} />
-              <Button variant="ghost" className="h-10 px-4" onClick={handleLogout}>
-                Logout
-              </Button>
-            </>
+            // เมนูผู้ใช้: กดที่ชื่อแล้วเมนูเด้งลงมา
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="h-10 gap-2 px-2">
+                  <CurrentUserLabel name={currentUser.name} />
+                  <ChevronDown className="text-muted-foreground" />
+                </Button>
+              </DropdownMenuTrigger>
+
+              {/* align="end" = ชิดขวาให้ตรงกับปุ่ม */}
+              <DropdownMenuContent align="end" className="w-56 rounded-xl p-2">
+                {/* หัวเมนู: ชื่อ + อีเมล */}
+                <DropdownMenuLabel className="font-normal">
+                  <p className="font-medium">{currentUser.name}</p>
+                  <p className="truncate text-xs text-muted-foreground">{currentUser.email}</p>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+
+                {/* ไปหน้าโปรไฟล์ */}
+                <DropdownMenuItem asChild className="rounded-lg py-2">
+                  <Link to="/profile">
+                    <UserRound /> โปรไฟล์ของฉัน
+                  </Link>
+                </DropdownMenuItem>
+
+                {/* ไปหน้าตั้งค่า (ยังไม่ได้เพิ่ม route) */}
+                <DropdownMenuItem asChild className="rounded-lg py-2">
+                  <Link to="/settings">
+                    <Settings /> ตั้งค่า
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+
+                {/* onSelect = ตอนกดเลือกเมนูนี้ */}
+                <DropdownMenuItem onSelect={handleLogout} className="rounded-lg py-2">
+                  <LogOut /> ออกจากระบบ
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           ) : (
             <>
               <Button variant="ghost" className="h-10 px-4" asChild>
