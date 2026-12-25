@@ -18,23 +18,14 @@ import {
 } from "@/components/ui/alert-dialog";
 import { handleCopyLink } from "@/lib/copyLink";
 
-// เนื้อหาตัวอย่าง (ใน data ยังไม่มีเนื้อหาบทความจริง)
-const sampleParagraphs = [
-  "ย่อหน้าแรกของบทความ เล่าว่าบทความนี้จะพาไปเรียนรู้อะไร และทำไมเรื่องนี้ถึงสำคัญกับนักวาด",
-  "เนื้อหาส่วนกลาง อธิบายเทคนิคหรือประสบการณ์ทีละขั้น อาจมีรูปตัวอย่างประกอบระหว่างย่อหน้า",
-  "ย่อหน้าสรุป ทบทวนสิ่งที่ได้เรียนรู้ และชวนผู้อ่านลองนำไปใช้กับงานของตัวเอง",
-];
-
-// ความคิดเห็นตัวอย่าง (ระบบ comment จริงต้องรอหลังบ้าน)
 const sampleComments = [
   { id: 1, name: "มะลิ", text: "อ่านแล้วเข้าใจง่ายมากเลยค่ะ ขอบคุณที่แชร์นะคะ" },
   { id: 2, name: "เคน", text: "ลองทำตามแล้วงานดูมีมิติขึ้นจริง 👍" },
 ];
 
-const isLoggedIn = false;
-
 export default function ArticleDetail() {
-
+  const isLoggedIn = localStorage.getItem("currentUser") !== null;
+  
   const { id } = useParams();
   const article = articles.find((item) => item.id === Number(id));
   if (!article) {
@@ -76,9 +67,7 @@ export default function ArticleDetail() {
 
             {/* เนื้อหา */}
             <div className="space-y-6 text-lg leading-relaxed text-foreground/90">
-              {sampleParagraphs.map((text, index) => (
-                <p key={index}>{text}</p>
-              ))}
+              <p>{article.description}</p>
             </div>
 
             {/* แถบ Like / Share (ยังกดไม่ได้จริง) */}

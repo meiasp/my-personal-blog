@@ -1,4 +1,3 @@
-// authorId = id ของผู้เขียนใน artists.js
 export const articles = [
   {
     id: 1,

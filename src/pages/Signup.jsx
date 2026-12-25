@@ -1,7 +1,7 @@
 import { User, Mail, Lock, ArrowLeft } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -9,6 +9,8 @@ const signupImage =
   "https://cdnb.artstation.com/p/assets/images/images/104/512/159/large/smolmeiji-background.jpg?1796201597";
 
 export default function Signup() {
+  const navigate = useNavigate();
+
   const [name,setName] = useState("")
   const [email,setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -28,8 +30,11 @@ export default function Signup() {
       toast.error("กรอกรหัสผ่านไม่ตรงกัน")
       return;
     }
+    const account = {name, email, password};
+    localStorage.setItem("account", JSON.stringify(account))
+
     toast.success("สมัครสมาชิกสำเร็จ")
-    console.log({ name, email, password, confirmPassword });
+    navigate("/login")
   }
   return (
     <main className="grid min-h-screen md:grid-cols-2">

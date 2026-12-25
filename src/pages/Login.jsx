@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Mail, Lock, ArrowLeft } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,8 @@ const loginImage =
   "https://cdnb.artstation.com/p/assets/images/images/104/512/159/large/smolmeiji-background.jpg?1796201597";
 
 export default function Login() {
+  const navigate = useNavigate();
+
   const [email,setEmail] = useState("");
   const [password, setPassword] = useState("");
   function handleSubmit(e){
@@ -17,8 +19,15 @@ export default function Login() {
       toast.error("กรุณากรอกข้อมูลให้ครบ")
       return;
     }
+    const account = JSON.parse(localStorage.getItem("account"))
+
+    if(!account || account.email !== email || account.password !== password){
+      toast.error("อีเมลหรือรหัสผ่านไม่ถูกต้อง")
+      return;
+    }
+    localStorage.setItem("currentUser", JSON.stringify({ name: account.name, email: account.email }))
     toast.success("เข้าสู่ระบบสำเร็จ")
-    console.log({email, password});
+    navigate("/");
   }
   return (
     <main className="grid min-h-screen md:grid-cols-2">
