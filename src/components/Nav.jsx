@@ -8,7 +8,6 @@ import {
   SheetHeader,
   SheetTitle,
   SheetDescription,
-  SheetClose,
 } from "@/components/ui/sheet";
 import { useState } from "react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -45,10 +44,14 @@ export default function Nav() {
     JSON.parse(localStorage.getItem("currentUser"))
   );
   const navigate = useNavigate();
+  // เปิด/ปิดเมนูมือถือ (คุมเองด้วย state แบบเดียวกับ AdminLayout)
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const closeMenu = () => setIsMenuOpen(false);
 
   function handleLogout() {
     localStorage.removeItem("currentUser");
     setCurrentUser(null);
+    closeMenu();
     navigate("/");
   }
   return (
@@ -124,7 +127,7 @@ export default function Nav() {
             </>
           )}
         </div>
-        <Sheet>
+        <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" className="md:hidden" aria-label="เปิดเมนู">
               <Menu className="size-5" />
@@ -138,14 +141,17 @@ export default function Nav() {
               <SheetDescription className="sr-only">เมนูหลัก</SheetDescription>
             </SheetHeader>
 
-            {/* ลิงก์: กดแล้วปิดเมนูให้อัตโนมัติ (SheetClose) */}
+            {/* ลิงก์: กดแล้ว closeMenu → isMenuOpen = false → เมนูปิด */}
             <div className="flex flex-col gap-1 px-4">
               {navLinks.map((item) => (
-                <SheetClose asChild key={item.name}>
-                  <Link to={item.link} className="rounded-md px-3 py-3 text-base hover:bg-accent">
-                    {item.name}
-                  </Link>
-                </SheetClose>
+                <Link
+                  key={item.name}
+                  to={item.link}
+                  onClick={closeMenu}
+                  className="rounded-md px-3 py-3 text-base hover:bg-accent"
+                >
+                  {item.name}
+                </Link>
               ))}
             </div>
 
@@ -153,25 +159,19 @@ export default function Nav() {
             {currentUser ? (
               <div className="mt-auto flex flex-col gap-3 p-4">
                 <CurrentUserLabel name={currentUser.name} />
-                {/* SheetClose = กดแล้วปิดเมนูด้วย */}
-                <SheetClose asChild>
-                  <Button variant="outline" className="h-11" onClick={handleLogout}>
-                    Logout
-                  </Button>
-                </SheetClose>
+                {/* handleLogout ปิดเมนูให้ด้วย */}
+                <Button variant="outline" className="h-11" onClick={handleLogout}>
+                  Logout
+                </Button>
               </div>
             ) : (
               <div className="mt-auto flex flex-col gap-2 p-4">
-                <SheetClose asChild>
-                  <Button variant="outline" className="h-11" asChild>
-                    <Link to="/login">Login</Link>
-                  </Button>
-                </SheetClose>
-                <SheetClose asChild>
-                  <Button className="h-11" asChild>
-                    <Link to="/signup">Sign Up</Link>
-                  </Button>
-                </SheetClose>
+                <Button variant="outline" className="h-11" asChild>
+                  <Link to="/login" onClick={closeMenu}>Login</Link>
+                </Button>
+                <Button className="h-11" asChild>
+                  <Link to="/signup" onClick={closeMenu}>Sign Up</Link>
+                </Button>
               </div>
             )}
           </SheetContent>

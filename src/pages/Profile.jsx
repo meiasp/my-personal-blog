@@ -2,7 +2,7 @@ import { Link, Navigate } from "react-router-dom";
 import { Settings, FileText, Palette } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { articles } from "@/data/articles";
+import { getPublishedArticles } from "@/lib/articleStorage";
 import { assets } from "@/data/assets";
 
 // หน้าโปรไฟล์: ซ้าย = การ์ดผู้ใช้ (แบบเดียวกับ AuthorCard) / ขวา = ฟีดโพสต์ของผู้ใช้
@@ -12,7 +12,7 @@ export default function Profile() {
   return <Navigate to="/login" />;
   }
 
-  const myArticles = articles.filter((a) => a.authorId === 1);
+  const myArticles = getPublishedArticles().filter((a) => a.authorId === 1);
   const myAssets = assets.filter((a) => a.artistId === 1);
 
   // รวมบทความ + asset เป็นรายการเดียว ให้ทุกอันมีหน้าตาข้อมูลเหมือนกัน (ไว้ใช้ .map ทีเดียว)

@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import ArticleCard from "@/components/ArticleCard";
 import AuthorCard from "@/components/AuthorCard";
-import { articles } from "@/data/articles";
+import { getPublishedArticles } from "@/lib/articleStorage";
 import {
   AlertDialog,
   AlertDialogTrigger,
@@ -27,6 +27,7 @@ export default function ArticleDetail() {
   const isLoggedIn = localStorage.getItem("currentUser") !== null;
   
   const { id } = useParams();
+  const articles = getPublishedArticles(); // ฉบับร่างเปิดดูจากหน้าบ้านไม่ได้
   const article = articles.find((item) => item.id === Number(id));
   if (!article) {
     return (

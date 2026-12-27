@@ -19,42 +19,77 @@ import {
   SelectContent,
   SelectItem,
 } from "@/components/ui/select";
-import { getArticles } from "@/lib/articleStorage";
-import { articleCategories } from "@/data/categories";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
+} from "@/components/ui/alert-dialog";
+import { toast } from "sonner";
+import { getArticles, saveArticles } from "@/lib/articleStorage";
+import { ALL_CATEGORIES, getCategoryNames } from "@/lib/categoryStorage";
 
-// ตัวเลือกสถานะ: value = ค่าที่เก็บในข้อมูล / label = คำที่แสดง
 const statusOptions = [
   { value: "all", label: "ทุกสถานะ" },
   { value: "publish", label: "เผยแพร่" },
   { value: "draft", label: "ฉบับร่าง" },
 ];
 
+//action in this page: view, search cat status filter✅ , delete✅
+
 export default function AdminArticles() {
-  // รายการบทความ (เก็บใน state เพราะเดี๋ยวจะลบ/แก้ได้)
-  const [articles] = useState(getArticles());
+  //display existing articles as default state
+  const [articles, setArticles] = useState(getArticles());
 
-  // ค่าของช่องค้นหา + ตัวกรอง 2 ตัว
-  const [searchWord, setSearchWord] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
-  const [categoryFilter, setCategoryFilter] = useState(articleCategories[0]); // "ทั้งหมด"
+  //put target article that want to delete
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  function handleConfirmDelete() {
+    const updated = articles.filter(
+      (article) => article.id !== deleteTarget.id,
+    );
+    //when executed, display all articles except the one id matches deleteTarget.id
+    setArticles(updated);
+    //then overwrite updated whole list to localStorage
+    saveArticles(updated);
+    toast.success(`ลบ "${deleteTarget.title}" แล้ว`);
+    //clear deleteTarget value
+    setDeleteTarget(null);
+  }
 
-  const filtered = articles.filter((article)=> {
+  const [searchWord, setSearchWord] = useState(""); //input field in search start with empty
+  const [statusFilter, setStatusFilter] = useState(statusOptions[0].value); //filter status start with all
+  const [categoryFilter, setCategoryFilter] = useState(ALL_CATEGORIES); //filter cat start with all
+  const articleCategories = [ALL_CATEGORIES, ...getCategoryNames()]; // "ทั้งหมด" + real categories
+
+  const filtered = articles.filter((article) => {
+    //check matchSearch from title that includes word types in searchWord
     const keyword = searchWord.toLowerCase();
     const matchSearch = article.title.toLowerCase().includes(keyword);
-    const matchStatus = statusFilter === "all" || statusFilter === article.status;
-    const matchFilter = categoryFilter === articleCategories[0] || categoryFilter === article.category;
+
+    //either show all (in case user didnt apply filter) or chosen article.status
+    const matchStatus =
+      statusFilter === statusOptions[0].value ||
+      statusFilter === article.status;
+    //either show all (in case user didnt apply filter) or chosen article.category
+    const matchFilter =
+      categoryFilter === ALL_CATEGORIES ||
+      categoryFilter === article.category;
     return matchSearch && matchStatus && matchFilter;
-  })
+  });
 
   return (
     <div>
-      {/* ===== หัวข้อ + ปุ่มสร้าง ===== */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold">จัดการบทความ</h1>
-          <p className="text-muted-foreground">บทความทั้งหมด {articles.length} รายการ</p>
+          <p className="text-muted-foreground">
+            บทความทั้งหมด {articles.length} รายการ
+          </p>
         </div>
-        {/* TODO (Requirement #3): สร้าง route /admin/articles/new */}
         <Button asChild>
           <Link to="/admin/articles/new">
             <Plus /> สร้างบทความ
@@ -62,7 +97,6 @@ export default function AdminArticles() {
         </Button>
       </div>
 
-      {/* ===== แถบค้นหา + ตัวกรอง ===== */}
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
           <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -74,11 +108,8 @@ export default function AdminArticles() {
           />
         </div>
 
-        {/* Select: value = ค่าที่เลือกอยู่ / onValueChange = ตอนเลือกค่าใหม่ (คล้าย Tabs) */}
         <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger className="w-full bg-background sm:w-40">
-            <SelectValue />
-          </SelectTrigger>
+          <SelectTrigger className="w-full bg-background sm:w-40"><SelectValue /></SelectTrigger>
           <SelectContent>
             {statusOptions.map((option) => (
               <SelectItem key={option.value} value={option.value}>
@@ -89,21 +120,17 @@ export default function AdminArticles() {
         </Select>
 
         <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-          <SelectTrigger className="w-full bg-background sm:w-48">
-            <SelectValue />
-          </SelectTrigger>
+          <SelectTrigger className="w-full bg-background sm:w-48"><SelectValue /></SelectTrigger>
           <SelectContent>
             {articleCategories.map((category) => (
               <SelectItem key={category} value={category}>
-                {category === articleCategories[0] ? "ทุกหมวดหมู่" : category}
+                {category === ALL_CATEGORIES ? "ทุกหมวดหมู่" : category}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
       </div>
 
-      {/* ===== ตาราง ===== */}
-      {/* overflow-x-auto = จอเล็ก ตารางเลื่อนซ้ายขวาได้ แทนที่จะล้นจอ */}
       <div className="overflow-x-auto rounded-xl border bg-background">
         <Table>
           <TableHeader>
@@ -115,12 +142,13 @@ export default function AdminArticles() {
               <TableHead className="text-right">จัดการ</TableHead>
             </TableRow>
           </TableHeader>
-
           <TableBody>
             {filtered.length === 0 ? (
-              // ไม่เจอบทความ: 1 แถว กว้างเต็ม 5 คอลัมน์ (colSpan)
               <TableRow>
-                <TableCell colSpan={5} className="py-10 text-center text-muted-foreground">
+                <TableCell
+                  colSpan={5}
+                  className="py-10 text-center text-muted-foreground"
+                >
                   ไม่พบบทความ
                 </TableCell>
               </TableRow>
@@ -130,20 +158,26 @@ export default function AdminArticles() {
                   <TableCell className="font-medium">{article.title}</TableCell>
                   <TableCell className="text-muted-foreground">{article.category}</TableCell>
                   <TableCell>
-                    {/* เผยแพร่ = ชมพู / ฉบับร่าง = เทา */}
                     {article.status === "publish" ? (
-                      <Badge className="border-transparent bg-accent text-primary-strong">เผยแพร่</Badge>
+                      <Badge className="border-transparent bg-accent text-primary-strong">
+                        เผยแพร่
+                      </Badge>
                     ) : (
-                      <Badge variant="outline" className="text-muted-foreground">ฉบับร่าง</Badge>
+                      <Badge
+                        variant="outline"
+                        className="text-muted-foreground"
+                      >
+                        ฉบับร่าง
+                      </Badge>
                     )}
                   </TableCell>
                   <TableCell className="text-muted-foreground">{article.publishedAt}</TableCell>
                   <TableCell className="text-right">
-                    {/* TODO (Requirement #5, #6): ทำให้ปุ่มแก้ไข / ลบ ใช้งานได้ */}
-                    <Button variant="ghost" size="icon" aria-label="แก้ไข">
-                      <Pencil />
+                    <Button variant="ghost" size="icon" aria-label="แก้ไข" asChild>
+                      <Link to={`/admin/articles/${article.id}/edit`}><Pencil /></Link>
                     </Button>
-                    <Button variant="ghost" size="icon" aria-label="ลบ" className="text-destructive hover:text-destructive">
+                    <Button variant="ghost" size="icon" aria-label="ลบ" className="text-destructive hover:text-destructive" 
+                      onClick={() => setDeleteTarget(article)}>
                       <Trash2 />
                     </Button>
                   </TableCell>
@@ -153,6 +187,26 @@ export default function AdminArticles() {
           </TableBody>
         </Table>
       </div>
+
+      <AlertDialog
+        open={deleteTarget !== null} //show dialog when deleteTarget is selected
+        onOpenChange={(open) => {
+          if (!open) setDeleteTarget(null); //if action make the dialog close clear deleteTarget value
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>ลบบทความนี้?</AlertDialogTitle>
+            <AlertDialogDescription>
+              "{deleteTarget?.title}" จะถูกลบถาวร และกู้คืนไม่ได้
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>ยกเลิก</AlertDialogCancel>
+            <AlertDialogAction variant="destructive" onClick={handleConfirmDelete}>ลบ</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

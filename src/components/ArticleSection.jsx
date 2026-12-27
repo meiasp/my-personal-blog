@@ -10,13 +10,17 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
 } from "@/components/ui/dropdown-menu";
-import { articleCategories } from "@/data/categories";
-import { articles } from "@/data/articles";
+import { ALL_CATEGORIES, getCategoryNames } from "@/lib/categoryStorage";
+import { getPublishedArticles } from "@/lib/articleStorage";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
 export default function ArticleSection({ title, showViewAll = true, limit }) {
-  const [selected, setSelected] = useState(articleCategories[0]);
+  // แท็บหมวดหมู่: "ทั้งหมด" + หมวดจริงจาก localStorage (admin เพิ่ม/แก้แล้วเปลี่ยนตาม)
+  const articleCategories = [ALL_CATEGORIES, ...getCategoryNames()];
+  // บทความ: อ่านจาก localStorage (เฉพาะที่เผยแพร่) → สิ่งที่ admin สร้าง/แก้ จะขึ้นหน้าบ้านด้วย
+  const articles = getPublishedArticles();
+  const [selected, setSelected] = useState(ALL_CATEGORIES);
   const [searchWord, setSearchWord] = useState("");
   const [isDropDownOpen, setIsDropDownOpen] = useState(false);
 
